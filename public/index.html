@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Screen 1: choose a name and a room -->
+  <form id="join" class="card">
+    <h1>Group chat</h1>
+    <label>Your name <input id="name" maxlength="30" autocomplete="off" required></label>
+    <label>Room <input id="room" maxlength="30" value="demo"></label>
+    <button type="submit">Join</button>
+    <p id="join-error" class="error" role="alert"></p>
+  </form>
+
+  <!-- Screen 2: the chat itself -->
+  <main id="chat" hidden>
+    <header>
+      <h1>Room: <span id="room-title"></span></h1>
+    </header>
+    <aside>
+      <h2>Participants</h2>
+      <ul id="people"></ul>
+    </aside>
+    <section>
+      <ol id="messages" aria-live="polite"></ol>
+      <form id="composer">
+        <input id="text" maxlength="1000" autocomplete="off" placeholder="Write a message…" aria-label="Message">
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Socket.IO serves its own client script at this address -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
